@@ -1,0 +1,6 @@
+{
+  "name": "HTDS Welding & Fabrications Ltd",
+  "description": "Specialist welding, architectural metalwork, bespoke fabrications, subcontract steelwork, and industrial repairs in Chichester, West Sussex and beyond.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

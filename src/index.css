@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/*
+ * HTDS Welding & Fabrications Ltd — Design System Tokens
+ *
+ * VERIFIED OFFICIAL BRAND COLOURS (extracted directly from https://www.htdsweldingfabrications.com/ site.css):
+ *   --htds-sand:             #D6C8A4  (--white-hsl: 43.2, 37.88%, 74.12%)
+ *   --htds-cream:            #FEF9EB  (inline page surface tint)
+ *   --htds-bronze-charcoal:  #444139  (--black-hsl: 43.64, 8.8%, 24.51% — also matches official HTDS logo mark)
+ *   --htds-corten:           #CB9257  (--accent-hsl: 30.52, 52.73%, 56.86% — primary brand accent)
+ *   --htds-olive-brass:      #847D61  (--lightAccent-hsl: 48, 15.28%, 44.9% — secondary muted accent)
+ *   --htds-slate-teal:       #496569  (--darkAccent-hsl: 187.5, 17.98%, 34.9% — steel slate secondary)
+ *   --htds-white:            #FFFFFF  (--safeInverseAccent-hsl)
+ *
+ * PROPOSED COMPLEMENTARY NEUTRALS (derived directly from the verified palette for WCAG AA/AAA readability):
+ *   --htds-obsidian:         #1B1A17  (deepened shade of #444139 for high-contrast dark workshop sections)
+ *   --htds-iron:             #262420  (elevated dark structural surface, <= 10% delta from obsidian)
+ *   --htds-linen:            #F5F1E6  (lightened warm stone canvas derived from #D6C8A4 / #FEF9EB)
+ *   --htds-alabaster:        #FAF8F2  (crisp reading surface for editorial cards and form inputs)
+ *   --htds-ink:              #23211C  (high-contrast charcoal ink for body prose on light surfaces)
+ *   --htds-ink-muted:        #575349  (secondary copy on light surfaces, >= 6.5:1 contrast on #FAF8F2)
+ *   --htds-corten-deep:      #9A652E  (darkened Corten accent for WCAG AA text links on light canvases)
+ */
+
+@theme {
+  --color-htds-sand: #D6C8A4;
+  --color-htds-cream: #FEF9EB;
+  --color-htds-charcoal: #444139;
+  --color-htds-corten: #CB9257;
+  --color-htds-corten-deep: #9A652E;
+  --color-htds-olive: #847D61;
+  --color-htds-slate: #496569;
+  --color-htds-obsidian: #1B1A17;
+  --color-htds-iron: #262420;
+  --color-htds-linen: #F5F1E6;
+  --color-htds-alabaster: #FAF8F2;
+  --color-htds-ink: #23211C;
+  --color-htds-ink-muted: #575349;
+
+  --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Epilogue", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FAF8F2;
+  color: #23211C;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background-color: #FAF8F2;
+  color: #23211C;
+}
+
+/* Balanced headlines to avoid orphan words */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom thin hairline focus ring */
+:focus-visible {
+  outline: 2px solid #CB9257;
+  outline-offset: 2px;
+}
+
+/* Range input styling for 3D assembly slider */
+input[type="range"].htds-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].htds-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  background: rgba(214, 200, 164, 0.28);
+  border-radius: 2px;
+}
+input[type="range"].htds-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #CB9257;
+  border: 1.5px solid #FAF8F2;
+  margin-top: -5.5px;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+input[type="range"].htds-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+input[type="range"].htds-slider::-moz-range-track {
+  height: 3px;
+  background: rgba(214, 200, 164, 0.28);
+  border-radius: 2px;
+}
+input[type="range"].htds-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #CB9257;
+  border: 1.5px solid #FAF8F2;
+}
